@@ -55,3 +55,9 @@ test('authorization ids with path characters are refused', () => {
   assert.ok(isAuthorizationId('3f2a9c1e-7b4d-4e8a-9c0f-1a2b3c4d5e6f'));
   for (const bad of [null, '', '../../user', 'a/b', 'a?b', 'a%2Fb']) assert.ok(!isAuthorizationId(bad), String(bad));
 });
+
+test('the page refuses to render or act in a frame', () => {
+  assert.match(all, /window\.top\s*!==?\s*window\.self/);
+  // Every form starts hidden, so a framed page shows none of them.
+  for (const id of ['sign-in', 'second-factor', 'request']) assert.match(page, new RegExp(`id="${id}"[^>]*hidden`));
+});

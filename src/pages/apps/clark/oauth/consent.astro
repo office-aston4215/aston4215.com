@@ -64,7 +64,12 @@ import Base from '../../../../layouts/Base.astro';
     (error.code && known[error.code]) || `Something went wrong: ${error.message}`;
   const expired = 'This request was not found or has expired. Start the connection again from the app.';
 
+  // GitHub Pages cannot send frame headers and a meta tag cannot carry frame-ancestors, so the page refuses to act
+  // inside a frame: every form stays hidden and nothing below runs.
+  const framed = window.top !== window.self;
+
   function show(step: HTMLElement) {
+    if (framed) return;
     for (const el of [signIn, secondFactor, request]) el.hidden = el !== step;
     step.querySelector<HTMLElement>('input, button')?.focus();
   }
@@ -88,7 +93,9 @@ import Base from '../../../../layouts/Base.astro';
   let factorId = '';
   let shownUri = '';
 
-  if (!isAuthorizationId(authorizationId)) {
+  if (framed) {
+    say('This page cannot be used inside another page. Open it in its own browser tab.');
+  } else if (!isAuthorizationId(authorizationId)) {
     say('This page needs an authorization_id. Start the connection again from the app.');
   } else {
     show(signIn);
@@ -162,6 +169,7 @@ import Base from '../../../../layouts/Base.astro';
   }
 
   async function decide(approve: boolean) {
+    if (framed) return;
     await busy(request, async () => {
       say(approve ? 'Approving…' : 'Denying…');
       const options = { skipBrowserRedirect: true };
