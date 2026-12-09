@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="Clark" description="Clark is a personal assistant that Tae-Yoon Kim runs for his own use.">
+  <section class="container doc">
+    <h1>Clark</h1>
+    <p>
+      Clark is a personal assistant that Tae-Yoon Kim builds and runs on his own computer, for his own use. It is not
+      offered to other people.
+    </p>
+    <p>
+      With the owner's consent, Clark reads and sends his Gmail and reads and changes his Google Calendar, so that it
+      can act on new mail and calendar changes and carry out tasks he asks for.
+    </p>
+    <p><a href="/clark/privacy/">Privacy policy</a></p>
+  </section>
+</Base>
+
+<style>
+  .doc {
+    max-width: 720px;
+    padding-block: clamp(64px, 10vw, 128px);
+  }
+
+  h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  p {
+    margin-top: 16px;
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="Clark privacy policy" description="How Clark handles Google user data.">
+  <section class="container doc">
+    <h1>Clark privacy policy</h1>
+    <p>Last updated December 9, 2026.</p>
+
+    <h2>Who uses Clark</h2>
+    <p>
+      Clark is a personal assistant that Tae-Yoon Kim runs on his own computer. Only his own Google accounts are
+      connected to it.
+    </p>
+
+    <h2>Data Clark accesses</h2>
+    <p>
+      With the account holder's consent, Clark reads, sends and labels Gmail messages, reads and changes Google
+      Calendar events, and receives Gmail change notifications through Google Cloud Pub/Sub.
+    </p>
+
+    <h2>How the data is used</h2>
+    <p>
+      Clark uses this data only to carry out the account holder's own requests and automations. To do so, message and
+      event content may be processed by the AI model that runs the request, on the owner's computer or through
+      Anthropic's Claude API. The data is not sold, not used for advertising and not shared with anyone else.
+    </p>
+
+    <h2>Storage</h2>
+    <p>
+      Data Clark keeps is stored on the owner's computer. Access tokens are kept in the operating system's credential
+      store. Disconnecting an account in Clark, or removing Clark's access at
+      <a href="https://myaccount.google.com/permissions">Google Account permissions</a>, stops all further access.
+    </p>
+
+    <h2>Google API Services User Data Policy</h2>
+    <p>
+      Clark's use and transfer of information received from Google APIs adheres to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+      including the Limited Use requirements.
+    </p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:office.aston4215@gmail.com">office.aston4215@gmail.com</a></p>
+  </section>
+</Base>
+
+<style>
+  .doc {
+    max-width: 720px;
+    padding-block: clamp(64px, 10vw, 128px);
+  }
+
+  h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-top: 40px;
+  }
+
+  p {
+    margin-top: 12px;
+  }
+</style>
