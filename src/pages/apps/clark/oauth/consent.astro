@@ -43,6 +43,7 @@ import Base from '../../../../layouts/Base.astro';
 
 <script>
   import { createClient, type AuthError } from '@supabase/supabase-js';
+  import { followsShownUri, isAuthorizationId, isSafeRedirectUri } from '../../../../lib/clark-redirect';
 
   // Both values are public: the hosted sign-in project's URL and its publishable key.
   const supabase = createClient(
@@ -68,19 +69,26 @@ import Base from '../../../../layouts/Base.astro';
     step.querySelector<HTMLElement>('input, button')?.focus();
   }
 
-  async function busy(form: HTMLElement, work: () => Promise<void>) {
+  const refused = 'The address to return to is not one this page may open, so it stays here. Close this tab.';
+
+  // work returns true when the page is navigating away; its buttons then stay disabled.
+  async function busy(form: HTMLElement, work: () => Promise<boolean | void>) {
     const buttons = form.querySelectorAll('button');
     buttons.forEach((b) => (b.disabled = true));
+    let leaving = false;
     try {
-      await work();
+      leaving = (await work()) === true;
+    } catch (e) {
+      say(`Something went wrong: ${e instanceof Error ? e.message : String(e)}`);
     } finally {
-      buttons.forEach((b) => (b.disabled = false));
+      if (!leaving) buttons.forEach((b) => (b.disabled = false));
     }
   }
 
   let factorId = '';
+  let shownUri = '';
 
-  if (!authorizationId) {
+  if (!isAuthorizationId(authorizationId)) {
     say('This page needs an authorization_id. Start the connection again from the app.');
   } else {
     show(signIn);
@@ -95,6 +103,7 @@ import Base from '../../../../layouts/Base.astro';
         password: $<HTMLInputElement>('password').value,
       });
       if (error) return void say(describe(error, { invalid_credentials: 'The email or password is wrong.' }));
+      $<HTMLInputElement>('password').value = '';
       const { data, error: listError } = await supabase.auth.mfa.listFactors();
       if (listError) return void say(describe(listError, {}));
       const totp = data.totp[0];
@@ -127,7 +136,7 @@ import Base from '../../../../layouts/Base.astro';
       }
       const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
       if (level?.currentLevel !== 'aal2') return void say('The second factor did not complete. Try the code again.');
-      await loadRequest();
+      return await loadRequest();
     });
   });
 
@@ -136,14 +145,20 @@ import Base from '../../../../layouts/Base.astro';
     const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId!);
     if (error) return void say(`${expired} (${error.message})`);
     if (!('authorization_id' in data)) {
+      // Consented before: there is no shown URI to compare with, so only the scheme and host rule applies.
+      if (!isSafeRedirectUri(data.redirect_url)) return void say(refused);
       say('Already approved. Returning to the app…');
-      return void location.assign(data.redirect_url);
+      location.assign(data.redirect_url);
+      return true;
     }
+    shownUri = data.redirect_uri;
     $('client-name').textContent = data.client.name || data.client.id;
-    $('redirect-uri').textContent = data.redirect_uri;
+    $('redirect-uri').textContent = shownUri;
     $('scope').textContent = data.scope.trim() || 'None';
-    say('');
     show(request);
+    if (isSafeRedirectUri(shownUri)) return void say('');
+    $('approve').remove();
+    say('This app returns to an address that is not https or this computer, so it cannot be approved.');
   }
 
   async function decide(approve: boolean) {
@@ -154,8 +169,10 @@ import Base from '../../../../layouts/Base.astro';
         ? await supabase.auth.oauth.approveAuthorization(authorizationId!, options)
         : await supabase.auth.oauth.denyAuthorization(authorizationId!, options);
       if (error) return void say(`${expired} (${error.message})`);
+      if (!followsShownUri(data.redirect_url, shownUri)) return void say(refused);
       say('Returning to the app…');
       location.assign(data.redirect_url);
+      return true;
     });
   }
 
