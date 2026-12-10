@@ -92,6 +92,29 @@ import Base from '../../../../layouts/Base.astro';
 
   let factorId = '';
   let shownUri = '';
+  let client = { id: '', name: '' };
+
+  // Clark's memory server lets a client in only after the owner granted it here, with this aal2 session: Supabase
+  // issues the client's own tokens as aal1, so the second factor lives in this grant (Clark decision D-CL).
+  const grantUrl = 'https://clark-api.aston4215.com/mem/grants';
+
+  async function grant(): Promise<string | null> {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    if (!token) return 'The sign-in ended. Reload the page and sign in again.';
+    try {
+      const response = await fetch(grantUrl, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ client_id: client.id, client_name: client.name }),
+      });
+      if (response.ok) return null;
+      const body = await response.json().catch(() => ({}));
+      return `Clark refused to let this app in (${body.error ?? response.status}). Nothing was approved.`;
+    } catch {
+      return 'Clark could not be reached: its computer may be off. Nothing was approved; try again later.';
+    }
+  }
 
   if (framed) {
     say('This page cannot be used inside another page. Open it in its own browser tab.');
@@ -159,6 +182,7 @@ import Base from '../../../../layouts/Base.astro';
       return true;
     }
     shownUri = data.redirect_uri;
+    client = { id: data.client.id, name: data.client.name || '' };
     $('client-name').textContent = data.client.name || data.client.id;
     $('redirect-uri').textContent = shownUri;
     $('scope').textContent = data.scope.trim() || 'None';
@@ -172,6 +196,10 @@ import Base from '../../../../layouts/Base.astro';
     if (framed) return;
     await busy(request, async () => {
       say(approve ? 'Approving…' : 'Denying…');
+      if (approve) {
+        const problem = await grant();
+        if (problem) return void say(problem);
+      }
       const options = { skipBrowserRedirect: true };
       const { data, error } = approve
         ? await supabase.auth.oauth.approveAuthorization(authorizationId!, options)
