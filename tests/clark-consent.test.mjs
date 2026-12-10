@@ -61,3 +61,7 @@ test('the page refuses to render or act in a frame', () => {
   // Every form starts hidden, so a framed page shows none of them.
   for (const id of ['sign-in', 'second-factor', 'request']) assert.match(page, new RegExp(`id="${id}"[^>]*hidden`));
 });
+
+test('approving first grants the client on Clark with the aal2 session (D-CL)', () => {
+  assert.match(all, /https:\/\/clark-api\.aston4215\.com\/mem\/grants/);
+});
