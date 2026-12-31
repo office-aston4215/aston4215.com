@@ -28,7 +28,7 @@ function Download() {
           const look = {
             className: id === 'windows' ? 'btn' : 'btn quiet',
             'aria-label': `Download for ${name}`,
-            children: <><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">{icon}</svg>{id === 'windows' ? `Download for ${name}` : name}</>,
+            children: <><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">{icon}</svg><span>{id === 'windows' && <span className={styles.verb}>Download for </span>}{name}</span></>,
           }
           return href ? <a key={id} href={href} {...look} /> : <button key={id} type="button" disabled {...look} />
         })}
