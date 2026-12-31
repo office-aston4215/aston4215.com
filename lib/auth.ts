@@ -28,6 +28,10 @@ const messages: Record<string, string> = {
   manual_linking_disabled: 'Connecting Google is turned off right now.',
   email_mismatch: 'That is not the email of this account. Type the one shown under Sign-in.',
   signup_disabled: 'New accounts are closed right now.',
+  mfa_verification_failed: 'That code is wrong. Enter the current one from your authenticator app.',
+  mfa_challenge_expired: 'That code took too long. Enter the current one.',
+  mfa_totp_enroll_not_enabled: 'Adding an authenticator app is turned off right now.',
+  insufficient_aal: 'This account has an authenticator app. Reload this page, then enter its code too.',
 }
 
 export function authMessage(error: { code?: string }): string {
@@ -56,6 +60,10 @@ export function profileUpdate({ name, phone, password }: { name?: string; phone?
   if (phone !== undefined) return { data: { phone_number: phone.trim() } }
   return { password }
 }
+
+/** The authenticator app of the account, once its first code was accepted. One that was only shown its QR code does not count. */
+export const authenticator = <F extends { factor_type: string; status: string }>(user: { factors?: F[] }): F | undefined =>
+  user.factors?.find((f) => f.factor_type === 'totp' && f.status === 'verified')
 
 /** Typing the account's own email is what confirms deleting it. */
 export const confirmsEmail = (typed: string, email?: string): boolean => !!email && typed.trim().toLowerCase() === email.toLowerCase()

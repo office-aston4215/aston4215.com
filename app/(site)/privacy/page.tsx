@@ -37,7 +37,7 @@ const sections: { id: string; heading: string; body: React.ReactNode }[] = [
   ) },
   { id: 'clark', heading: 'Clark', body: (
     <>
-      <p>Clark is a personal assistant that each of its users runs on their own computer. It is used by invitation and has accounts of its own, separate from accounts on this site. One person’s Clark has no access to another’s.</p>
+      <p>Clark is a personal assistant that each of its users runs on their own computer. It is used by invitation. You sign in to it with your account on this site. One person’s Clark has no access to another’s.</p>
 
       <h3>Google data Clark accesses</h3>
       <p>With the account holder’s consent, Clark reads, sends and labels Gmail messages, reads and changes Google Calendar events and Google Drive files, and receives Gmail change notifications through Google Cloud Pub/Sub.</p>

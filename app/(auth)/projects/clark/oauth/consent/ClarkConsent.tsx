@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Failure, Field } from '@/components/AuthForm'
 import { useBrowserValue } from '@/lib/browser'
-import { clarkAuth, followsShown, grantUrl, isAuthorizationId, isSafeRedirect } from '@/lib/clark'
+import { followsShown, grantUrl, isAuthorizationId, isSafeRedirect } from '@/lib/clark'
+import { key, url } from '@/lib/supabase'
 import styles from '../../../../auth.module.css'
 
 const messages: Record<string, string> = {
@@ -17,11 +18,11 @@ const messages: Record<string, string> = {
 const message = (error: { code?: string }) => messages[error.code ?? ''] ?? 'That did not go through. Check your connection and try again.'
 const refused = 'This app returns to an address that is not safe to open, so nothing was sent to it. Close this tab.'
 
-/** The session lives in this page's memory only: it is Clark's, not the one the rest of the site keeps. */
+/** The session lives in this page's memory only: it has passed a second factor, unlike the one the rest of the site keeps. */
 let loading: Promise<SupabaseClient> | undefined
 function clarkClient() {
-  loading ??= import('@supabase/supabase-js').then(({ createClient }) => createClient(clarkAuth.url, clarkAuth.key, {
-    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  loading ??= import('@supabase/supabase-js').then(({ createClient }) => createClient(url!, key!, {
+    auth: { storageKey: 'clark-consent', persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   }))
   loading.catch(() => { loading = undefined }) // Offline: the next call tries again.
   return loading
@@ -134,7 +135,7 @@ export default function ClarkConsent() {
   if (step.name === 'sign-in') return (
     <>
       <h1>Connect to Clark</h1>
-      <p className={styles.lede}>An app is asking to use your Clark. Sign in with your Clark account to see which one.</p>
+      <p className={styles.lede}>An app is asking to use your Clark. Sign in with the aston4215.com account your Clark uses to see which one.</p>
       {/* method="post" keeps passwords out of the address bar if the form is sent before hydration. */}
       <form key="sign-in" method="post" onSubmit={signIn} aria-busy={busy}>
         <Field label="Email" name="email" type="email" autoComplete="username" spellCheck={false} />
@@ -148,7 +149,7 @@ export default function ClarkConsent() {
   if (step.name === 'code') return (
     <>
       <h1>Enter your code</h1>
-      <p className={styles.lede}>Open your authenticator app and enter the 6 digits for Clark.</p>
+      <p className={styles.lede}>Open your authenticator app and enter the 6 digits for this account.</p>
       <form key="code" method="post" onSubmit={verify} aria-busy={busy}>
         <Field label="Code" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} title="6 digits" autoFocus />
         <Failure>{error}</Failure>
@@ -169,6 +170,8 @@ export default function ClarkConsent() {
       <ul className={styles.scopes}>
         <li>Read what Clark remembers</li>
         <li>Add new memories</li>
+        {/* Supabase puts these in every app's token, whatever it asked for. */}
+        <li>See your email address and the profile details you saved</li>
       </ul>
       <Failure>{error || (!safe && 'This app returns to an address that is neither https nor this computer, so it cannot be allowed.')}</Failure>
       {safe && <button type="button" className="btn wide" disabled={busy} onClick={() => decide(request, true)}>Allow</button>}

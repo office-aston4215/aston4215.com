@@ -15,6 +15,8 @@
 .end .red { color: var(--red); }
 .google button { width: auto; margin-top: 0; }
 
+.again { margin-top: var(--space-5); }
+
 /* The row already shows the label, so the field's own is for screen readers. */
 .edit { grid-row: 1; grid-column: 2 / -1; }
 /* Cancel and Save stand where Edit was, at the end of the first line. */
@@ -22,11 +24,19 @@
 .edit form > * { grid-column: 1; }
 .edit label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .edit form > div { margin-top: 0; }
+.edit form > div + div:has(input) { margin-top: var(--space-3); }
 .edit form > div:last-child { grid-row: 1; grid-column: 2; align-items: center; height: var(--control-large); }
 .edit input::placeholder { color: var(--ink-soft); opacity: 1; }
 .edit form input:focus-visible { outline-offset: -2px; }
 .edit [role='alert'] > p { margin-top: var(--space-3); }
 .remove form > div:last-child button:last-child { background: var(--red); }
+
+/* What the authenticator app reads, or the same as text to type in. */
+.scan { font-size: var(--text-small); }
+.scan > p:first-child { padding-block: 10px; line-height: 24px; }
+.scan > .qr { width: 200px; height: 200px; margin-block: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--white); }
+.qr img { display: block; width: 100%; height: 100%; padding: var(--space-2); }
+.scan code { display: block; margin-top: var(--space-1); overflow-wrap: anywhere; user-select: all; }
 
 @media (max-width: 900px) {
   .section { grid-template-columns: minmax(0, 1fr); }

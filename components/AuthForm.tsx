@@ -20,6 +20,10 @@ export function Field({ label, hint, name, ...input }: FieldProps) {
 
 export const EmailField = () => <Field label="Email" name="email" type="email" autoComplete="email" spellCheck={false} />
 
+export const CodeField = (props: { placeholder?: string }) => (
+  <Field label="Code from your authenticator app" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} title="6 digits" {...props} />
+)
+
 export function Failure({ children }: { children: React.ReactNode }) {
   return <div role="alert">{children && <p className={styles.error}>{children}</p>}</div>
 }

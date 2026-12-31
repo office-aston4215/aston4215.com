@@ -1,9 +1,10 @@
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { useEffect, useState } from 'react'
-import { savedName } from './auth'
+import { authenticator, savedName } from './auth'
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+/** Both are public. Clark signs in through the same project. */
+export const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+export const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 
 /** false until the two public settings exist, so the public pages never depend on Supabase. */
 export const connected = !!(url && key)
@@ -26,6 +27,16 @@ export function getSupabase(): Promise<SupabaseClient> {
 /** Signs out here only. Sessions on other devices stay. */
 export async function signOut() {
   await (await getSupabase()).auth.signOut({ scope: 'local' })
+}
+
+/** With an authenticator app, Supabase changes the password only after a code. End that session with signOut: Clark trusts one that passed a code, so the browser does not keep it. */
+export async function changePassword({ auth }: SupabaseClient, user: User, { password, code }: Record<string, string>) {
+  const factor = authenticator(user)
+  if (factor) {
+    const { error } = await auth.mfa.challengeAndVerify({ factorId: factor.id, code: code.trim() })
+    if (error) return error
+  }
+  return (await auth.updateUser({ password })).error
 }
 
 /** A stored session, or the tokens an email link or Google brings back in the address. */

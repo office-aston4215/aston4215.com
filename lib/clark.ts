@@ -1,9 +1,3 @@
-/** Clark signs in through a Supabase project of its own, not the one in lib/supabase.ts: accounts there are made by hand. Both values are public. */
-export const clarkAuth = {
-  url: 'https://somwfqssrvdlwpptshyl.supabase.co',
-  key: 'sb_publishable_cZZyt1nLy2JMcD9LK7m3KQ_21gqKfHo',
-}
-
 /** Clark lets an app in only after its owner granted it here with a second factor. It answers https://aston4215.com only. */
 export const grantUrl = 'https://clark.aston4215.com/mem/grants'
 

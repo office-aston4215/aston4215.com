@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { authMessage, confirmsEmail, returnNotice, safeNext, scopeLabels, savedName, profileUpdate, withNext } from './auth.ts'
+import { authenticator, authMessage, confirmsEmail, returnNotice, safeNext, scopeLabels, savedName, profileUpdate, withNext } from './auth.ts'
 
 test('safeNext keeps paths on this site', () => {
   assert.equal(safeNext('/oauth/consent?authorization_id=a1'), '/oauth/consent?authorization_id=a1')
@@ -40,6 +40,13 @@ test('each My page row saves only itself', () => {
   assert.deepEqual(profileUpdate({ name: '' }), { data: { name: '', display_name: '' } })
   assert.deepEqual(profileUpdate({ phone: ' +82 10-1234-5678 ' }), { data: { phone_number: '+82 10-1234-5678' } })
   assert.deepEqual(profileUpdate({ password: 'new secret' }), { password: 'new secret' })
+})
+
+test('an authenticator app counts once its code was accepted', () => {
+  const factor = (factor_type: string, status: string) => ({ factor_type, status })
+  assert.equal(authenticator({}), undefined)
+  assert.equal(authenticator({ factors: [factor('totp', 'unverified'), factor('phone', 'verified')] }), undefined)
+  assert.deepEqual(authenticator({ factors: [factor('totp', 'unverified'), factor('totp', 'verified')] }), factor('totp', 'verified'))
 })
 
 test('only the email of the account confirms deleting it', () => {
