@@ -1,16 +1,17 @@
 'use client'
 
 import { useState } from 'react'
-import { publicationPlaceholders, publications } from '@/lib/content'
+import { publicationPlaceholders, publications, showSamples } from '@/lib/content'
 import { Filters, Group } from '../_components/Groups'
 import PublicationList from '../_components/PublicationList'
 
-const papers = publications.length ? publications : publicationPlaceholders
+const papers = publications.length || !showSamples ? publications : publicationPlaceholders
 const types = [...new Set(papers.map((p) => p.type))].sort()
 const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a)
 
 export default function Publications() {
   const [type, setType] = useState<string>('All')
+  if (!papers.length) return <p className="soft">No publications yet.</p>
   const shown = papers.filter((p) => type === 'All' || p.type === type)
   return (
     <>

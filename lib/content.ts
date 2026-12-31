@@ -110,6 +110,9 @@ export const research: CvEntry[] = [
 /** Add papers here. Those with `featured: true` also appear on the home page. */
 export const publications: Publication[] = []
 
+/** Whether /publications and /projects show the made-up entries below. They are kept for trying out the layout. */
+export const showSamples: boolean = false
+
 /** Made-up papers that hold the places on /publications, the first one under In progress too. They disappear with the first real paper above. */
 export const publicationPlaceholders: Publication[] = [
   {
@@ -147,10 +150,10 @@ export const projectPlaceholders: Project[] = [
   { title: 'Sample project three', category: 'Sample Category', summary: 'A sample summary of middling length that only shows how the card looks.', href: '#', image: '/opengraph-image.png', links: [{ label: 'GitHub', href: '#' }] },
 ]
 
-/** Pages that still show made-up entries. Search engines are told to leave them out until the real ones replace them. */
+/** Pages with made-up entries or none at all. Search engines are told to leave them out until there are real ones. */
 export const samplePages = [
   ...(publications.length ? [] : ['/publications']),
-  ...(projects.length > projectPlaceholders.length ? [] : ['/projects']),
+  ...(!showSamples || projects.length > projectPlaceholders.length ? [] : ['/projects']),
 ]
 
 /** Each file needs a public address, such as a release of the repository. A button without one is off. */

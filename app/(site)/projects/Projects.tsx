@@ -1,11 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { projectPlaceholders, projects } from '@/lib/content'
+import { projectPlaceholders, projects, showSamples } from '@/lib/content'
 import Card, { Cards } from '../_components/Card'
 import { Filters, Group } from '../_components/Groups'
 
-const all = [...projects, ...projectPlaceholders.slice(projects.length - 1)]
+const all = [...projects, ...(showSamples ? projectPlaceholders.slice(projects.length - 1) : [])]
 const categories = [...new Set(all.map((p) => p.category))]
 
 export default function Projects() {
