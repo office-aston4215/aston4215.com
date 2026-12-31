@@ -1,0 +1,8 @@
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-10); }
+.filter { height: var(--control); padding: 0 var(--space-4); border-radius: var(--radius-pill); font-size: var(--text-control); box-shadow: inset 0 0 0 1px var(--line); transition: background-color var(--quick) var(--ease), color var(--quick) var(--ease); }
+.filter[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+
+.group { margin-bottom: var(--between); }
+.group > h2 { font-variant-numeric: tabular-nums; }
+
+@media (hover: hover) { .filter[aria-pressed='false']:hover { background: var(--fill); } }

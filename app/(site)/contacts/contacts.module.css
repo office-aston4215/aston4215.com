@@ -1,0 +1,14 @@
+/* Contacts: the same ruled rows as the CV, with the heading on the left as on Publications. */
+.contacts + .contacts { margin-top: var(--between); }
+.contacts h2 { padding-top: var(--space-5); }
+.contacts li { border-top: 1px solid var(--line); }
+.contacts a { display: grid; grid-template-columns: 20px 120px minmax(0, 1fr); gap: var(--space-1) var(--space-4); align-items: center; padding-block: var(--space-5); }
+.contacts strong { font-size: var(--text-entry); font-weight: 600; line-height: var(--leading-entry); }
+.contacts span { justify-self: start; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+@media (hover: hover) { .contacts a:hover span { color: var(--ink); text-decoration-color: currentColor; } }
+@media (max-width: 760px) {
+  .contacts h2 { padding-top: 0; }
+  .contacts a { grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--space-3); }
+  .contacts span { grid-column: 2; font-size: var(--text-small); }
+}

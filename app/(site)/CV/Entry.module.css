@@ -1,0 +1,13 @@
+.entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-6); padding-block: var(--space-5); border-top: 1px solid var(--line); }
+.entry h3 { font-size: var(--text-entry); line-height: var(--leading-entry); }
+.entry p { grid-column: 1 / -1; color: var(--ink-soft); }
+.points { grid-column: 1 / -1; max-width: 42em; margin-top: var(--space-2); }
+.points li { position: relative; padding-left: var(--space-4); }
+.points li + li { margin-top: var(--space-2); }
+.points li::before { content: ''; position: absolute; left: 2px; top: 0.7em; width: 4px; height: 4px; border-radius: 2px; background: currentColor; }
+.period { color: var(--ink-soft); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  .entry { grid-template-columns: minmax(0, 1fr); }
+}
+@media print { .entry { break-inside: avoid; } }

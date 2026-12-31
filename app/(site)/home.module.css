@@ -1,0 +1,44 @@
+/* The whole page is set in like the others, which also draws the text and the photo together. */
+.home { padding-inline: calc(var(--gutter) + var(--inset)); }
+/* The two columns of the profile. Every row under it keeps them: words under the name, the rest under the photo. */
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, min(34vw, 38vh), 300px); gap: var(--space-8) var(--space-6); align-items: start; }
+.hero { padding-block: clamp(var(--space-10), 5vw, var(--space-16)); }
+.name { font-size: clamp(min(36px, 11.5vw), 4.4vw, 56px); line-height: var(--leading-title); letter-spacing: var(--track-title); }
+.role { max-width: 25em; margin-top: var(--space-3); color: var(--ink-soft); font-size: var(--text-lead); line-height: var(--leading-lead); letter-spacing: var(--track-text); }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) clamp(var(--space-3), 10vw - 20px, var(--space-6)); margin-top: var(--space-8); font-size: var(--text-small); }
+.facts dt { color: var(--ink-soft); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+/* The top of the hair lines up with the top of the name; the image has some white above it.
+   The photo's white background multiplies away and its edges fade, so it has no frame. */
+.portrait { width: 100%; margin-top: -12px; mix-blend-mode: multiply; mask-image: linear-gradient(#000 80%, transparent 98%), linear-gradient(90deg, transparent, #000 14% 86%, transparent); mask-composite: intersect; }
+
+.row { padding-block: calc(var(--between) / 2); }
+.row:last-child { padding-bottom: var(--space-24); }
+.about, .text, .meta { max-width: 36em; }
+.about { margin-top: var(--space-4); font-size: var(--text-lead); line-height: var(--leading-lead); letter-spacing: var(--track-text); }
+.current { container-type: inline-size; margin-top: var(--between); }
+/* The words stand beside the logo, or under it where they would get less than 260px. */
+.lab { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin-top: var(--space-4); }
+.lab img { height: 48px; }
+/* Room on both sides, only while the words are beside it: 148px of logo, the spaces and 260px of words. */
+@container (min-width: 464px) { .lab img { margin-inline: var(--space-4); } }
+.lab > div { flex: 1 1 260px; min-width: 0; }
+.lab .entry { margin-top: 0; }
+.lab .text { white-space: pre-line; }
+.entry { margin-top: var(--space-4); font-size: var(--text-entry); line-height: var(--leading-entry); letter-spacing: var(--track-text); }
+.text { margin-top: var(--space-2); }
+.meta { margin-top: var(--space-3); color: var(--ink-soft); font-size: var(--text-small); }
+.news { display: grid; gap: var(--space-4); margin-top: var(--space-4); font-size: var(--text-small); }
+.news span { display: block; color: var(--ink-soft); font-size: var(--text-caption); }
+.all { margin-bottom: var(--space-4); }
+.more { margin-top: var(--space-3); }
+.picture { border-radius: var(--radius-control); overflow: hidden; }
+.picture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .row.pair { row-gap: var(--between); }
+  .row.pair:last-child { row-gap: var(--space-6); }
+  .hero { padding-top: var(--space-10); }
+  .portrait { max-width: 220px; margin-top: 0; justify-self: center; }
+}

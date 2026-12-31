@@ -1,0 +1,227 @@
+/* Two distances: --section between subjects, --block between a headline and its picture. */
+.page {
+  /* The app's own colors, by the names they have in clients/ui/design/tokens.json in the Clark repository. */
+  --app-surface: #0a0a0a;
+  --app-surface-3: #1f1f1f;
+  --app-line-solid: #2e2e2e;
+  --app-line-strong: #3a3a3a;
+  --app-fg: #ededed;
+  --app-fg-2: #c8c8c8;
+  --app-fg-3: #a1a1a1;
+  --app-fg-4: #7c7c7c;
+  --app-fg-5: #5a5a5a;
+  --app-overlay: #1c1c1e;
+  --app-control: #ff0000;
+  /* The spreadsheet belongs to another program, so it is light. */
+  --sheet: #f5f5f5;
+  --sheet-ink: #111111;
+  --sheet-line: #d9d9d9;
+  --device: 28px; /* The corners of a screen. */
+  --light: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --section: clamp(88px, 10vw, 144px);
+  --block: clamp(40px, 4.5vw, 64px);
+  padding-bottom: clamp(72px, 8vw, 120px);
+  overflow-x: clip;
+}
+.page p { text-wrap-style: balance; } /* No line ends with one or two words left over. */
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  min-height: min(860px, calc(100dvh - var(--header) - var(--space-10)));
+  padding-block: clamp(24px, 4vh, 48px);
+}
+.title { font-size: clamp(24px, 2.9vw, 42px); line-height: 1.25; letter-spacing: var(--track-heading); }
+.title span, .title strong { display: block; }
+.title strong { margin: 0.08em 0 0 -0.03em; font-size: clamp(60px, 7.2vw, 104px); font-weight: inherit; line-height: 1; letter-spacing: -0.055em; }
+/* Each sentence stays on one line: its size follows the column, not the window. */
+.intro { container-type: inline-size; }
+.lead { margin-top: var(--space-5); color: var(--ink-soft); white-space: nowrap; font-size: clamp(14px, 4.5cqi, 20px); line-height: var(--leading-lead); letter-spacing: var(--track-text); }
+.lead span { display: block; }
+/* Below this a sentence on one line would be too small to read, so it wraps. */
+@container (max-width: 319px) { .lead { white-space: normal; font-size: var(--text-small); } }
+/* Always one row: in a narrow column the buttons shrink, then lose their icons. */
+.end .head { container-type: inline-size; }
+.downloads { display: flex; gap: var(--space-2); margin-top: clamp(var(--space-6), 3vw, 36px); }
+.downloads > * { min-height: 48px; padding-inline: 20px; gap: var(--space-2); font-size: var(--text-body); }
+.downloads > :not(:first-child) { box-shadow: inset 0 0 0 1px var(--edge); }
+.end .downloads { justify-content: center; }
+@container (max-width: 440px) { .downloads > * { padding-inline: clamp(6px, (100cqi - 268px) / 6, 20px); font-size: var(--text-control); } }
+@container (max-width: 323px) { .downloads > * { padding-inline: 2.4cqi; } .downloads svg { display: none; } }
+.note { margin-top: var(--space-3); color: var(--ink-soft); font-size: var(--text-control); }
+.note span { display: inline-block; } /* Breaks between its two parts, not inside one. */
+.clark { --away: 56vw; --tall: max(260px, calc(100dvh - var(--header) - 160px)); justify-self: center; width: min(100%, 740px, var(--tall) * 0.925); height: auto; overflow: visible; fill: var(--white); fill-rule: evenodd; }
+
+.section { padding-top: var(--section); }
+.hero + .section { padding-top: calc(var(--section) / 2); } /* The first screen already ends in empty space. */
+.head { text-align: center; }
+.head h2 { font-size: clamp(34px, 4.4vw, 60px); line-height: var(--leading-title); letter-spacing: var(--track-title); }
+.head p:not(.note) { max-width: 26em; margin: clamp(16px, 1.8vw, 24px) auto 0; color: var(--ink-soft); font-size: var(--text-lead); line-height: var(--leading-lead); letter-spacing: var(--track-text); }
+.split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--block) clamp(32px, 6vw, 88px); }
+.split .head { text-align: left; }
+.split .head h2 { font-size: clamp(34px, 3.6vw, 48px); }
+.split .head p { margin-inline: 0; }
+.flip .head { order: 1; }
+
+/* Pictures of the app. Their colors are tokens; their sizes are measures of each drawing and belong to it alone. */
+.choices { display: flex; gap: 10px; font-weight: 500; }
+.choices span { flex: 1; padding: 0.7em 1em; border-radius: 12px; background: var(--app-surface-3); text-align: center; }
+.choices span:last-child { background: var(--app-fg); color: var(--black); }
+
+/* The red border is the one Clark draws around a screen it controls. */
+.screens { display: grid; grid-template-columns: 1fr clamp(180px, 21%, 240px); gap: clamp(16px, 3vw, 40px); margin-top: var(--block); } /* The phone's shape sets the height of both. */
+.pc, .phone { border: 4px solid var(--app-control); background: var(--app-surface); }
+.pc { position: relative; padding: clamp(16px, 3.4vw, 44px); border-radius: var(--device); overflow: hidden; }
+.sheet { height: 100%; padding: clamp(14px, 2.4vw, 32px); border-radius: 10px; background: var(--sheet); color: var(--sheet-ink); font-size: clamp(12px, 1.5vw, 18px); overflow: hidden; }
+.sheet p { font-weight: 600; }
+.sheet table { width: 100%; margin-top: 14px; border-collapse: collapse; }
+.sheet td { height: 2.7em; padding: 0 0.7em; border: 1px solid var(--sheet-line); white-space: nowrap; }
+.sheet td:last-child { width: 26%; text-align: right; font-variant-numeric: tabular-nums; }
+.sheet td:first-child { width: 20%; }
+.sheet .cell { outline: 2px solid var(--sheet-ink); outline-offset: -2px; }
+.pill { position: absolute; left: 50%; bottom: clamp(10px, 2.4vw, 28px); translate: -50% 0; padding: 9px 18px; border-radius: 20px; background: var(--app-overlay); color: var(--app-fg); font-size: clamp(12px, 1.2vw, 14px); font-weight: 500; white-space: nowrap; }
+.phone { aspect-ratio: 9 / 18.5; padding: 32px 14px 14px; border-radius: var(--device); font-size: 13px; overflow: hidden; }
+.phone p { font-size: 18px; font-weight: 600; }
+.phone ul { margin-top: 14px; }
+.phone li { padding-block: 11px; border-top: 1px solid var(--app-line-solid); }
+.phone li span { display: block; color: var(--app-fg-3); font-variant-numeric: tabular-nums; }
+
+.call { justify-self: center; width: min(100%, 340px); padding: 36px 16px 16px; border: 1px solid var(--app-line-strong); border-radius: 48px; background: var(--app-surface); }
+.clock { display: grid; justify-content: center; font-size: 68px; font-weight: 600; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.clock span { grid-area: 1 / 1; }
+.clock span:first-child { opacity: 0; }
+.notice { margin-top: 32px; padding: 14px 18px; border-radius: 20px; background: var(--app-surface-3); font-size: 15px; }
+.notice p:first-child { color: var(--app-fg-3); font-size: 13px; }
+.ringing { margin-top: 12px; padding: 32px 14px 14px; border-radius: 32px; background: var(--app-surface-3); text-align: center; font-size: 15px; }
+.ringing img { margin-inline: auto; }
+.ringing > p:not(.choices) { margin-block: 18px 36px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.ringing .choices span { border-radius: 22px; background: var(--app-line-solid); }
+.ringing .choices span:last-child { background: var(--app-fg); }
+
+.map { display: block; width: min(100%, 1480px); margin: clamp(8px, 2vw, 24px) auto 0; }
+.lines { fill: none; stroke: var(--white); stroke-opacity: 0.17; stroke-width: 0.7; }
+.cluster { fill: none; stroke: var(--white); stroke-linecap: round; }
+.map text { fill: var(--white); stroke: var(--black); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+
+/* One line down from Clark, across, and down to each group. */
+.team { max-width: 960px; margin: var(--block) auto 0; --wire: var(--app-fg-5); }
+.top { display: flex; align-items: center; justify-content: center; gap: 12px; width: max-content; margin-inline: auto; padding: 14px 28px 14px 24px; border-radius: 32px; background: var(--ink); color: var(--paper); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+.top img { filter: invert(1); }
+.team ul { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 48px; }
+.team ul::before { content: ''; position: absolute; left: 50%; top: -48px; height: 48px; width: 1px; background: var(--wire); }
+.team li { position: relative; padding-top: 48px; text-align: center; }
+.team li::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 48px; background: var(--wire); }
+.team li::after { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--wire); }
+.team li:first-child::after { left: 50%; }
+.team li:last-child::after { right: 50%; }
+.team i { display: block; width: clamp(14px, 2.2vw, 26px); aspect-ratio: 1; border-radius: 50%; background: var(--app-fg-4); }
+.team .leader { width: clamp(36px, 5vw, 60px); margin-inline: auto; background: var(--white); }
+.team li div { display: flex; justify-content: center; gap: clamp(6px, 1.2vw, 14px); margin-top: clamp(12px, 1.6vw, 20px); }
+.team strong { display: block; margin-top: 24px; font-size: clamp(16px, 1.75vw, 22px); font-weight: 600; letter-spacing: -0.02em; }
+
+.approval { padding: clamp(20px, 2.6vw, 32px); border: 1px solid var(--app-line-solid); border-radius: var(--device); background: var(--app-surface); font-size: clamp(16px, 1.4vw, 18px); }
+.approvalTitle { font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; }
+.mail { margin-block: 12px 32px; color: var(--app-fg-2); }
+
+.end .head h2 { margin-bottom: var(--space-2); }
+.fine { max-width: 40em; margin: var(--block) auto 0; color: var(--ink-soft); font-size: var(--text-small); line-height: var(--leading-body); text-align: center; }
+
+@media (max-width: 900px) {
+  .hero { min-height: min(680px, calc(100dvh - var(--header) - var(--space-10))); }
+}
+@media (max-width: 760px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .split .head { text-align: center; }
+  .split .head p { margin-inline: auto; }
+  .flip .head { order: 0; }
+}
+@media (max-width: 640px) {
+  .hero { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: var(--space-8); padding-top: var(--space-10); }
+  .clark { --away: 100vw; --tall: 38dvh; }
+  .screens { grid-template-columns: minmax(0, 1fr); }
+  .pc { container-type: inline-size; padding: 12px 12px 60px; }
+  .sheet { padding: 12px; font-size: clamp(9px, 4.1cqi, 18px); } /* The whole row of the sheet fits, down to 280px. */
+  .sheet td { padding-inline: 0.5em; }
+  .team strong { font-size: min(16px, 4.2vw); }
+  .phone { justify-self: center; width: 190px; }
+  /* The map keeps its size and runs off both edges, so its names stay readable. */
+  .map { width: 700px; margin-inline: calc(50% - 350px); }
+}
+
+/* Motion. The page opens in black, and light reaches things: across text in reading order. The wolf walks in from
+   beyond the right edge; Wolf.tsx moves its legs. Nothing else slides in. Further down, each picture plays once, in the order the real thing happens.
+   Reveal.tsx sets data-state; an element without it is simply there. */
+@keyframes read {
+  from { mask: linear-gradient(90deg, #000 40%, transparent 60%) 100% 0 / 250% 100% no-clip; }
+  to { mask: linear-gradient(90deg, #000 40%, transparent 60%) 0 0 / 250% 100% no-clip; }
+}
+@keyframes arrive { from { translate: var(--away) 0; } to { translate: 0 0; } }
+@keyframes leave { from { opacity: 1; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; scale: 0.94; } }
+@keyframes down { from { scale: 1 0; } }
+@keyframes across { from { scale: 0 1; } }
+@keyframes control { from { border-color: var(--app-line-solid); } }
+@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes gather { from { opacity: 0; scale: 1.7; } }
+@keyframes relate { from { stroke-dasharray: 0 1; } to { stroke-dasharray: 1 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .title span { animation: read 900ms var(--light) backwards; }
+  .title span + span { animation-delay: 300ms; }
+  .title strong { animation: read 900ms var(--light) backwards; animation-delay: 650ms; }
+  /* The curve is travelled() in lib/walk.ts: the feet are placed by it. --away puts the wolf past the edge. */
+  .clark { animation: arrive 2600ms cubic-bezier(0.33333, 0.5, 0.66667, 1) 300ms backwards; }
+  @media (scripting: none) { .clark { animation: none; } }
+  .lead { animation: read 900ms var(--light) backwards; animation-delay: 1150ms; }
+  .intro .downloads, .intro .note { animation: appear 600ms ease-out 1500ms backwards; }
+
+  .page [data-state='wait'], .page [data-state='wait'] *, .page [data-state='wait'] *::before, .page [data-state='wait'] *::after, .page [data-state='wait']::before { animation-play-state: paused !important; }
+  .page [data-reveal-each] > [data-state] { animation: read 900ms var(--light) backwards; animation-delay: calc(var(--i, 0) * 150ms); }
+
+  /* Clark takes control: the borders turn red, then the sheet fills from the receipts. */
+  .screens[data-state] { animation: appear 500ms ease-out backwards; }
+  .screens[data-state] .pc, .screens[data-state] .phone { animation: control 200ms linear 700ms backwards; }
+  .screens[data-state] .pill { animation: appear 300ms ease-out 700ms backwards; }
+  .screens[data-state] tr { animation: appear 200ms ease-out 1100ms backwards; }
+  .screens[data-state] tr:nth-child(2) { animation-delay: 1450ms; }
+  .screens[data-state] tr:nth-child(3) { animation-delay: 1800ms; }
+  .screens[data-state] tr:nth-child(4) { animation-delay: 2150ms; }
+  .screens[data-state] tr:nth-child(5) { animation-delay: 2500ms; }
+  .screens[data-state] .cell span { display: inline-block; animation: type 900ms steps(12) 2700ms backwards; }
+
+  /* The notification comes, five minutes pass, the phone rings. */
+  .call[data-state] { animation: appear 500ms ease-out backwards; }
+  .call[data-state] .notice { animation: pop 400ms var(--ease) 700ms backwards; }
+  .call[data-state] .clock span:first-child { animation: leave 300ms linear 1900ms backwards; }
+  .call[data-state] .clock span:last-child { animation: appear 300ms linear 1900ms backwards; }
+  .call[data-state] .ringing { animation: pop 500ms var(--ease) 2300ms backwards; }
+
+  /* Work goes down from Clark. */
+  .team[data-state] .top { animation: pop 400ms var(--ease) backwards; }
+  .team[data-state] ul::before { transform-origin: 0 0; animation: down 250ms linear 350ms backwards; }
+  .team[data-state] li::after { animation: across 150ms linear 600ms backwards; }
+  .team[data-state] li:first-child::after { transform-origin: 100% 0; animation: across 250ms ease-out 750ms backwards; }
+  .team[data-state] li:last-child::after { transform-origin: 0 0; animation: across 250ms ease-out 750ms backwards; }
+  .team[data-state] li::before { transform-origin: 0 0; animation: down 250ms linear 1000ms backwards; }
+  .team[data-state] .leader { animation: pop 400ms var(--ease) 1200ms backwards; }
+  .team[data-state] div i { animation: pop 400ms var(--ease) 1450ms backwards; }
+  .team[data-state] div i:nth-child(2) { animation-delay: 1550ms; }
+  .team[data-state] div i:nth-child(3) { animation-delay: 1650ms; }
+  .team[data-state] div i:nth-child(4) { animation-delay: 1750ms; }
+  .team[data-state] strong { animation: appear 400ms ease-out 1800ms backwards; }
+
+  /* What it wants to do, then your two answers. */
+  .approval[data-state] { animation: pop 500ms var(--ease) 200ms backwards; }
+  .approval[data-state] .mail { animation: read 900ms var(--light) 600ms backwards; }
+  .approval[data-state] .choices { animation: appear 400ms ease-out 1300ms backwards; }
+
+  /* Memories gather around what they are about, then the relations are drawn. */
+  .map[data-state] .cluster { animation: gather 1400ms var(--ease) backwards; }
+  .map[data-state] .cluster:nth-of-type(even) { animation-delay: 150ms; }
+  .map[data-state] text { animation: appear 500ms ease-out 700ms backwards; }
+  .map[data-state] .lines { animation: relate 2400ms ease-in-out 900ms backwards; }
+}

@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+next-env.d.ts
+.env*
+
+# Development only: agent settings, design notes and documents
+.claude
+.impeccable
+AGENTS.md
+CLAUDE.md
+DESIGN.md
+README.md
+docs

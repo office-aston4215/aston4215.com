@@ -1,0 +1,10 @@
+/* The heading on the left and a rule above each subject, as on Contacts. */
+.head { margin-bottom: var(--space-10); }
+.head p { margin-top: var(--space-3); }
+.section { padding-block: calc(var(--between) / 2); border-top: 1px solid var(--line); }
+.body { max-width: 68ch; }
+.body > * + * { margin-top: var(--space-4); }
+.body h3 { margin-top: var(--space-8); font-size: var(--text-entry); line-height: var(--leading-entry); }
+.body h3 + p { margin-top: var(--space-2); }
+.body ul { padding-left: var(--space-5); list-style: disc; }
+.body li + li { margin-top: var(--space-1); }
