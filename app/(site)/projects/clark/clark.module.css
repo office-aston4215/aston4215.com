@@ -54,12 +54,13 @@
 .lead span { display: block; }
 /* Below this a sentence on one line would be too small to read, so it wraps. */
 @container (max-width: 319px) { .lead { white-space: normal; font-size: var(--text-small); } }
-/* Windows has the first row; the phone and the watch share the second, at the same total width. */
-.downloads { display: grid; grid-template-columns: repeat(2, 1fr); width: max-content; gap: var(--space-2); margin-top: clamp(var(--space-6), 3vw, 36px); }
+/* Windows has the first row; the phone and the watch share the second. Each is as wide as its label. */
+.downloads { display: grid; grid-template-columns: repeat(2, max-content); gap: var(--space-2); margin-top: clamp(var(--space-6), 3vw, 36px); }
 .downloads > * { min-height: 48px; padding-inline: 20px; gap: var(--space-2); font-size: var(--text-body); }
-.downloads > :first-child { grid-column: 1 / -1; }
+.downloads > :first-child { grid-column: 1 / -1; justify-self: start; }
 .downloads > :not(:first-child) { box-shadow: inset 0 0 0 1px var(--edge); }
-.end .downloads { margin-inline: auto; }
+.end .downloads { justify-content: center; }
+.end .downloads > :first-child { justify-self: center; }
 .note { margin-top: var(--space-3); color: var(--ink-soft); font-size: var(--text-control); }
 .note span { display: inline-block; } /* Breaks between its two parts, not inside one. */
 .clark { --tall: max(260px, calc(100dvh - var(--header) - 160px)); position: relative; justify-self: center; width: min(100%, 740px, var(--tall) * 0.925); }
