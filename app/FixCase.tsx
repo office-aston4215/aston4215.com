@@ -5,7 +5,7 @@ import { publicPaths } from '@/lib/meta'
 
 const paths = [...publicPaths, '/login', '/signup', '/account']
 
-/** GitHub Pages paths are case-sensitive, so send /cv to /CV and /Projects to /projects. */
+/** GitHub Pages paths are case-sensitive, so send /CV to /cv and /Projects to /projects. */
 export default function FixCase() {
   useEffect(() => {
     const here = location.pathname.replace(/\/$/, '')

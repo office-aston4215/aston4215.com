@@ -8,7 +8,7 @@ import styles from './Header.module.css'
 const pages = [
   { href: '/publications', label: 'Publications' },
   { href: '/projects', label: 'Projects' },
-  { href: '/CV', label: 'CV' },
+  { href: '/cv', label: 'CV' },
   { href: '/contacts', label: 'Contacts' },
 ]
 

@@ -51,7 +51,7 @@ export default function HomePage() {
             <dd><a className="link" href={`mailto:${profile.email}`}>{profile.email}</a></dd>
           </dl>
           <div className={styles.actions}>
-            <Link className="btn" href="/CV">View CV</Link>
+            <Link className="btn" href="/cv">View CV</Link>
           </div>
         </div>
         <img className={styles.portrait} src="/portrait.webp" width={800} height={1029} alt={`Portrait of ${profile.name}`} fetchPriority="high" />

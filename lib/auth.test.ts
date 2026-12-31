@@ -4,7 +4,7 @@ import { authMessage, confirmsEmail, returnNotice, safeNext, scopeLabels, savedN
 
 test('safeNext keeps paths on this site', () => {
   assert.equal(safeNext('/oauth/consent?authorization_id=a1'), '/oauth/consent?authorization_id=a1')
-  assert.equal(safeNext('/CV#awards'), '/CV#awards')
+  assert.equal(safeNext('/cv#awards'), '/cv#awards')
 })
 
 test('safeNext refuses every way off this site', () => {

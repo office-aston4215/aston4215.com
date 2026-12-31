@@ -3,7 +3,7 @@ import { pageMeta } from '@/lib/meta'
 import Entry from './Entry'
 import styles from './cv.module.css'
 
-export const metadata = pageMeta('/CV', 'CV', `Curriculum vitae of ${profile.name}, computer science undergraduate at KAIST: education, AI and robotics research experience, awards, teaching and skills.`)
+export const metadata = pageMeta('/cv', 'CV', `Curriculum vitae of ${profile.name}, computer science undergraduate at KAIST: education, AI and robotics research experience, awards, teaching and skills.`)
 
 export default function CvPage() {
   return (
