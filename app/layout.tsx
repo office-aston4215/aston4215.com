@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="btn skip" href="#main">Skip to content</a>
         <Header />
-        <main id="main" tabIndex={-1} style={{ outline: 'none' }}><PageTransition>{children}</PageTransition></main>
+        <main id="main" tabIndex={-1}><PageTransition>{children}</PageTransition></main>
       </body>
     </html>
   )

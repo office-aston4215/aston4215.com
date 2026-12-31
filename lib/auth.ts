@@ -67,14 +67,3 @@ export const authenticator = <F extends { factor_type: string; status: string }>
 
 /** Typing the account's own email is what confirms deleting it. */
 export const confirmsEmail = (typed: string, email?: string): boolean => !!email && typed.trim().toLowerCase() === email.toLowerCase()
-
-const scopes: Record<string, string> = {
-  openid: 'Confirm who you are',
-  email: 'See your email address',
-  profile: 'See your name and basic profile',
-  phone: 'See your phone number',
-}
-
-export function scopeLabels(scope: string): string[] {
-  return scope.split(' ').filter(Boolean).map((s) => scopes[s] ?? s)
-}

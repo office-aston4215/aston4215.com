@@ -1,48 +1,71 @@
 import styles from './clark.module.css'
 
-// Example data. Like Clark's own Memory page: a point is a memory, grouped by the person or thing it names, a line is a relation.
+type Point = [x: number, y: number]
+
+// Example data. A point is a memory, gathered around the person or thing it is about; a line is a relation.
+// Apartment is bright: the task below the map is about it. `text` is half the width of the name.
 const groups = [
-  { name: 'You', x: 480, y: 235, count: 300, spread: 92 },
-  { name: 'Minji', x: 205, y: 130, count: 120, spread: 58 },
-  { name: 'Thesis', x: 760, y: 120, count: 190, spread: 70 },
-  { name: 'Lab', x: 930, y: 290, count: 110, spread: 54 },
-  { name: 'Berlin trip', x: 165, y: 355, count: 95, spread: 52 },
-  { name: 'Apartment', x: 660, y: 400, count: 70, spread: 44 },
+  { name: 'You', x: 550, y: 104, wide: 128, high: 86, count: 250, text: 17 },
+  { name: 'Minji', x: 262, y: 90, wide: 88, high: 66, count: 105, text: 23 },
+  { name: 'Berlin trip', x: 112, y: 280, wide: 96, high: 70, count: 120, text: 43 },
+  { name: 'Thesis', x: 832, y: 88, wide: 98, high: 68, count: 145, text: 28 },
+  { name: 'Lab', x: 992, y: 278, wide: 86, high: 68, count: 100, text: 16 },
+  { name: 'Apartment', x: 550, y: 294, wide: 112, high: 66, count: 150, text: 45 },
 ]
-const relations = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [2, 3], [1, 4]]
-// Most points are small and dim, a few are large and bright. The first number is the share of points up to that size.
-const sizes = [[0.55, 1.4, 0.5], [0.85, 2.4, 0.75], [1, 3.8, 1]]
+// From, to, and how many lines. The last three are looser ties, which cross the others.
+const relations = [[0, 5, 6], [0, 1, 6], [0, 2, 5], [0, 3, 6], [0, 4, 5], [1, 2, 5], [3, 4, 5], [1, 5, 2], [3, 5, 2], [2, 5, 2], [4, 5, 2]]
+// Most memories are small and dim, a few are large and bright. The first number is the share of points up to that size.
+const sizes = [[0.55, 1.7, 0.55], [0.86, 2.7, 0.8], [1, 4.4, 1]]
 
 // Seeded, so every build draws the same map.
 let seed = 7
 const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+const at = ([x, y]: Point) => `${x.toFixed(1)} ${y.toFixed(1)}`
 
-const points = groups.map((g) => Array.from({ length: g.count }, () => {
-  const angle = random() * Math.PI * 2
-  const far = 12 + random() ** 0.8 * g.spread
-  const share = random()
-  return {
-    at: `M${Math.round(g.x + Math.cos(angle) * far * 1.25)} ${Math.round(g.y + Math.sin(angle) * far)}`,
-    size: sizes.findIndex(([to]) => share <= to),
+/** Close to 0 most often, and seldom beyond 1 or -1: no edge where the points stop. */
+const spread = () => (random() + random() + random() + random() - 2) * 0.95
+
+const clusters = groups.map(({ x, y, wide, high, count, text }) => {
+  // A few thicker spots off the middle, so that no group is a plain oval.
+  const spots = Array.from({ length: 4 }, () => [x + (random() - 0.5) * 1.3 * wide, y + (random() - 0.5) * 1.1 * high])
+  const points: Point[] = []
+  for (let tries = 0; points.length < count && tries < 9000; tries++) {
+    const [a, b, size] = tries % 5 < 2 ? [...spots[tries % 4], 0.45] : [x, y, 0.95]
+    const point: Point = [a + spread() * size * wide, b + spread() * size * high]
+    const free = Math.abs(point[0] - x) > text + 7 || Math.abs(point[1] - y) > 15
+    if (free && point[1] > 14 && point[1] < 402 && points.every(([c, d]) => Math.hypot(c - point[0], d - point[1]) > 5)) points.push(point)
   }
-}))
-const pick = (group: number) => points[group][Math.floor(random() * points[group].length)].at
-const lines = relations.flatMap(([a, b]) => Array.from({ length: 9 }, () => pick(a) + pick(b).replace('M', 'L'))).join('')
+  return points
+})
+// Loose memories between the groups.
+const loose = Array.from({ length: 130 }, (): Point => [40 + random() * 1020, 18 + random() * 380]).filter(([x, y]) => groups.every((g) => Math.abs(x - g.x) > g.text + 7 || Math.abs(y - g.y) > 15))
+
+/** The lines of one relation, each between any two memories near the middle of the two groups, and a little bent: they fan out and cross. */
+const inner = clusters.map((points, g) => points.filter(([x, y]) => Math.hypot((x - groups[g].x) / groups[g].wide, (y - groups[g].y) / groups[g].high) < 0.62))
+const links = relations.map(([a, b, count]) => ({ a, b, d: Array.from({ length: count }, () => {
+  const [from, to] = [a, b].map((g) => inner[g][Math.floor(random() * inner[g].length)])
+  const bend = (random() - 0.5) * 0.3
+  const middle: Point = [(from[0] + to[0]) / 2 - (to[1] - from[1]) * bend, (from[1] + to[1]) / 2 + (to[0] - from[0]) * bend]
+  return `M${at(from)}Q${at(middle)} ${at(to)}`
+}).join('') }))
 
 export default function MemoryMap() {
   return (
-    <svg className={styles.map} viewBox="60 25 980 440" data-reveal role="img" aria-label="Example of the memory map: points grouped around You, Minji, Thesis, Lab, Berlin trip and Apartment, joined by thin lines">
-      <path className={styles.lines} d={lines} pathLength={1} />
-      {/* One path per size, not one circle per point: a dot is a line of no length with round ends. */}
-      {groups.map((g, i) => (
-        <g key={g.name} className={styles.cluster} style={{ transformOrigin: `${g.x}px ${g.y}px` }}>
-          {sizes.map(([, width, opacity], size) => {
-            const dots = points[i].filter((p) => p.size === size)
-            return <path key={size} d={dots.map((p) => p.at + 'h0').join('')} strokeWidth={width} strokeOpacity={opacity} />
-          })}
+    <svg className={styles.map} viewBox="0 10 1100 410" data-reveal role="img" aria-label="Example of the memory map: points grouped around You, Minji, Berlin trip, Thesis, Lab and Apartment, with lines between those that are related.">
+      {links.map(({ a, b, d }) => <path key={`${a}${b}`} className={styles.lines} d={d} pathLength={1} />)}
+      <path className={`${styles.cluster} ${styles.loose}`} strokeWidth={1.7} d={loose.map((p) => `M${at(p)}h0`).join('')} />
+      {groups.map(({ name, x, y }, g) => (
+        <g key={name} className={styles.cluster} data-open={name === 'Apartment' || undefined} style={{ transformOrigin: `${x}px ${y}px` }}>
+          {/* One path per size, not one circle per point: a dot is a line of no length with round ends. */}
+          {sizes.map(([to, width, opacity], i) => (
+            <path key={width} strokeWidth={width} strokeOpacity={opacity} d={clusters[g].filter((_, n) => {
+              const share = (n * 0.618) % 1
+              return share <= to && share > (sizes[i - 1]?.[0] ?? -1)
+            }).map((p) => `M${at(p)}h0`).join('')} />
+          ))}
         </g>
       ))}
-      {groups.map((g) => <text key={g.name} x={g.x} y={g.y + 5} textAnchor="middle">{g.name}</text>)}
+      {groups.map(({ name, x, y }) => <text key={name} x={x} y={y + 6} textAnchor="middle">{name}</text>)}
     </svg>
   )
 }

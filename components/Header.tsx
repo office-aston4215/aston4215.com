@@ -38,7 +38,7 @@ export default function Header() {
           Aston4215
         </Link>
         <nav className={styles.nav} aria-label="Main">{links}</nav>
-        {/* Clark has accounts of its own, so its form does not show this site's. */}
+        {/* That form asks for a sign-in of its own, so the one kept here is not shown. */}
         {path === '/projects/clark/oauth/consent' ? null : user ? (
           <>
             <button type="button" className={`btn quiet ${styles.user}`} popoverTarget="account-card" aria-label={`Account, ${displayName(user)}`}>

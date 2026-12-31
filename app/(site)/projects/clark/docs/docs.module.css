@@ -1,0 +1,29 @@
+.head { margin-bottom: var(--space-8); }
+.head p { margin-top: var(--space-3); color: var(--ink-soft); font-size: var(--text-lead); line-height: var(--leading-lead); }
+.docs { padding-top: var(--space-12); }
+/* The same list of sections as on the CV. */
+.toc { position: sticky; top: calc(var(--header) + var(--space-8)); align-self: start; font-size: var(--text-small); }
+.toc a { display: block; padding-block: var(--space-2); color: var(--ink-soft); transition: color var(--quick) var(--ease); }
+.section + .section { margin-top: var(--between); }
+.body { max-width: 68ch; margin-top: var(--space-5); }
+.body > * + * { margin-top: var(--space-4); }
+.body > h3 { margin-top: var(--space-8); font-size: var(--text-entry); line-height: var(--leading-entry); }
+.body > h3 + * { margin-top: var(--space-2); }
+
+.controls > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: var(--space-1) var(--space-6); padding-block: var(--space-4); border-top: 1px solid var(--line); }
+.controls dt { font-weight: 600; }
+.controls dd { margin: 0; }
+.list li + li { margin-top: var(--space-4); }
+
+.numbers summary { padding-block: var(--space-2); color: var(--ink-soft); font-size: var(--text-small); cursor: pointer; }
+.scroll { overflow-x: auto; }
+.scroll table { width: 100%; border-collapse: collapse; font-size: var(--text-small); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll th, .scroll td { padding: var(--space-3) 0 var(--space-3) var(--space-5); border-top: 1px solid var(--line); text-align: right; }
+.scroll th:first-child { padding-left: 0; text-align: left; }
+.scroll thead th { color: var(--ink-soft); font-weight: 500; }
+.scroll tbody th { font-weight: 500; }
+.scroll tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+
+@media (hover: hover) { .toc a:hover { color: var(--ink); } }
+@media (max-width: 760px) { .toc { display: none; } }
+@media (max-width: 640px) { .controls > div { grid-template-columns: minmax(0, 1fr); } }

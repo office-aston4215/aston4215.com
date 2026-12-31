@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { authenticator, authMessage, confirmsEmail, returnNotice, safeNext, scopeLabels, savedName, profileUpdate, withNext } from './auth.ts'
+import { authenticator, authMessage, confirmsEmail, returnNotice, safeNext, savedName, profileUpdate, withNext } from './auth.ts'
 
 test('safeNext keeps paths on this site', () => {
-  assert.equal(safeNext('/oauth/consent?authorization_id=a1'), '/oauth/consent?authorization_id=a1')
+  assert.equal(safeNext('/account?from=a1'), '/account?from=a1')
   assert.equal(safeNext('/cv#awards'), '/cv#awards')
 })
 
@@ -12,8 +12,8 @@ test('safeNext refuses every way off this site', () => {
     assert.equal(safeNext(bad), '/', String(bad))
 })
 
-test('a consent request survives the sign-in detour', () => {
-  const next = '/oauth/consent?authorization_id=a1'
+test('an address with a query survives the sign-in detour', () => {
+  const next = '/account?from=a1'
   const link = new URL(withNext('/login', next), 'https://aston4215.com')
   assert.equal(safeNext(link.searchParams.get('next')), next)
   assert.equal(withNext('/login', '/'), '/login')
@@ -60,7 +60,6 @@ test('a Google account in use elsewhere says so', () => {
   assert.match(returnNotice('#error=invalid_request&error_code=identity_already_exists')!, /already connected/)
 })
 
-test('unknown errors and scopes still read sensibly', () => {
+test('unknown errors still read sensibly', () => {
   assert.match(authMessage({}), /try again/)
-  assert.deepEqual(scopeLabels('openid email custom'), ['Confirm who you are', 'See your email address', 'custom'])
 })

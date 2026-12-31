@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const siteUrl = 'https://aston4215.com'
 
 /** Every page a search engine should list. Add new pages here. */
-export const publicPaths = ['/', '/publications', '/projects', '/projects/clark', '/cv', '/contacts', '/privacy']
+export const publicPaths = ['/', '/publications', '/projects', '/projects/clark', '/projects/clark/docs', '/cv', '/contacts', '/privacy']
 
 /** One place for title, description, canonical and og:url, so they always agree. */
 export function pageMeta(path: string, title: string, description: string): Metadata {

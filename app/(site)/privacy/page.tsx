@@ -6,7 +6,7 @@ export const metadata = pageMeta('/privacy', 'Privacy Policy', 'How aston4215.co
 
 const Out = ({ href, children }: { href: string; children: React.ReactNode }) => <a className="link" href={href}>{children}</a>
 
-// Clark's part was read from the Clark repository at version 0.9.0. Check it again when Clark handles data differently.
+// Clark's part was read from the Clark repository at version 1.0.0. Check it again when Clark handles data differently.
 const sections: { id: string; heading: string; body: React.ReactNode }[] = [
   { id: 'scope', heading: 'What this covers', body: (
     <>
@@ -37,7 +37,7 @@ const sections: { id: string; heading: string; body: React.ReactNode }[] = [
   ) },
   { id: 'clark', heading: 'Clark', body: (
     <>
-      <p>Clark is a personal assistant that each of its users runs on their own computer. It is used by invitation. You sign in to it with your account on this site. One person’s Clark has no access to another’s.</p>
+      <p>Clark is a personal assistant that each of its users runs on their own computer. You sign in to it with your account on this site. Anyone can use it on one computer. Connecting a phone, a watch, another computer or a Google account needs an invitation. One person’s Clark has no access to another’s.</p>
 
       <h3>Google data Clark accesses</h3>
       <p>With the account holder’s consent, Clark reads, sends and labels Gmail messages, reads and changes Google Calendar events and Google Drive files, and receives Gmail change notifications through Google Cloud Pub/Sub.</p>
@@ -53,7 +53,7 @@ const sections: { id: string; heading: string; body: React.ReactNode }[] = [
       <p>An app that the user allows can read what their Clark remembers and add to it. The user can change what it may do, or remove it, on Clark’s Memory page.</p>
 
       <h3>Connections between devices</h3>
-      <p>A phone or another computer reaches a person’s Clark through my Cloudflare account, and phone notifications are sent through my Firebase project. Cloudflare decrypts this traffic to pass it on, so I could technically see it; the service keeps no record of it. Keys and passwords entered in the app are encrypted separately. A notification carries only identifiers and counts, no message text.</p>
+      <p>For people who are invited, a phone or another computer reaches their Clark through my Cloudflare account, and phone notifications are sent through my Firebase project. Cloudflare decrypts this traffic to pass it on, so I could technically see it; the service keeps no record of it. Keys and passwords entered in the app are encrypted separately. A notification carries only identifiers and counts, no message text.</p>
     </>
   ) },
   { id: 'sharing', heading: 'Who else handles data', body: (

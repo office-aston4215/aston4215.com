@@ -3,19 +3,13 @@
 import type { OAuthAuthorizationDetails, SupabaseClient } from '@supabase/supabase-js'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { Failure, Field } from '@/components/AuthForm'
+import { CodeField, Failure, Field } from '@/components/AuthForm'
+import { authMessage } from '@/lib/auth'
 import { useBrowserValue } from '@/lib/browser'
 import { followsShown, grantUrl, isAuthorizationId, isSafeRedirect } from '@/lib/clark'
 import { key, url } from '@/lib/supabase'
 import styles from '../../../../auth.module.css'
 
-const messages: Record<string, string> = {
-  invalid_credentials: 'That email and password do not match. Check both, then try again.',
-  mfa_verification_failed: 'That code is wrong. Enter the current one from your authenticator app.',
-  mfa_challenge_expired: 'That code took too long. Enter the current one.',
-  over_request_rate_limit: 'Too many attempts. Wait a few minutes, then try again.',
-}
-const message = (error: { code?: string }) => messages[error.code ?? ''] ?? 'That did not go through. Check your connection and try again.'
 const refused = 'This app returns to an address that is not safe to open, so nothing was sent to it. Close this tab.'
 
 /** The session lives in this page's memory only: it has passed a second factor, unlike the one the rest of the site keeps. */
@@ -69,7 +63,7 @@ export default function ClarkConsent() {
       if (result === true) return // Leaving: the buttons stay off.
       if (result) setError(result)
     } catch {
-      setError(message({}))
+      setError(authMessage({}))
     }
     setBusy(false)
   }
@@ -82,9 +76,9 @@ export default function ClarkConsent() {
 
   const signIn = submit(async (client, { email, password }) => {
     const { error } = await client.auth.signInWithPassword({ email, password })
-    if (error) return message(error)
+    if (error) return authMessage(error)
     const { data, error: failed } = await client.auth.mfa.listFactors()
-    if (failed) return message(failed)
+    if (failed) return authMessage(failed)
     const [factor] = data.totp
     if (!factor) return 'This account has no authenticator app, so it cannot allow access.'
     setStep({ name: 'code', factorId: factor.id })
@@ -93,11 +87,11 @@ export default function ClarkConsent() {
   const verify = submit(async (client, { code }) => {
     if (step.name !== 'code' || !isAuthorizationId(id)) return
     const { error } = await client.auth.mfa.challengeAndVerify({ factorId: step.factorId, code })
-    if (error) return message(error)
+    if (error) return authMessage(error)
     const { data: level } = await client.auth.mfa.getAuthenticatorAssuranceLevel()
     if (level?.currentLevel !== 'aal2') return 'The code was not accepted. Try the current one.'
     const { data, error: failed } = await client.auth.oauth.getAuthorizationDetails(id)
-    if (failed) return failed.status && failed.status < 500 ? setStep({ name: 'expired' }) : message(failed)
+    if (failed) return failed.status && failed.status < 500 ? setStep({ name: 'expired' }) : authMessage(failed)
     if ('authorization_id' in data) return setStep({ name: 'request', request: data })
     // Allowed before, so go straight on. No address was shown to compare with.
     if (!isSafeRedirect(data.redirect_url)) return refused
@@ -116,7 +110,7 @@ export default function ClarkConsent() {
     const { data, error } = allow
       ? await oauth.approveAuthorization(request.authorization_id, options)
       : await oauth.denyAuthorization(request.authorization_id, options)
-    if (error) return message(error)
+    if (error) return authMessage(error)
     if (!followsShown(data.redirect_url, request.redirect_uri)) return refused
     location.assign(data.redirect_url)
     return true
@@ -151,7 +145,7 @@ export default function ClarkConsent() {
       <h1>Enter your code</h1>
       <p className={styles.lede}>Open your authenticator app and enter the 6 digits for this account.</p>
       <form key="code" method="post" onSubmit={verify} aria-busy={busy}>
-        <Field label="Code" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} title="6 digits" autoFocus />
+        <CodeField label="Code" autoFocus />
         <Failure>{error}</Failure>
         <button className="btn wide" disabled={busy}>{busy ? 'Checking…' : 'Continue'}</button>
       </form>

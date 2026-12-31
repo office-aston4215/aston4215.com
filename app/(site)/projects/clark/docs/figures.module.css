@@ -1,0 +1,75 @@
+/* Lines and boxes in the greys of the page. White is kept for the part a figure is about. */
+figure.figure { --head: 5px; margin: var(--space-6) 0 var(--space-8); font-size: var(--text-control); line-height: 1.4; }
+.figure p { text-wrap: balance; }
+.figure figcaption { margin-bottom: var(--space-4); color: var(--ink); font-size: var(--text-small); font-weight: 600; }
+.note { margin-top: var(--space-3); color: var(--ink-soft); }
+.label { margin-bottom: var(--space-2); color: var(--ink-soft); }
+
+.figure .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: var(--space-2); padding: 0; list-style: none; }
+.figure .row > li, .flow > li > div, .loop > li { margin: 0; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--fill); }
+.figure :is(.row, .flow, .loop) :is(strong, span) { display: block; }
+.figure :is(.row, .flow, .loop) span { margin-top: 2px; color: var(--ink-soft); }
+.figure .row[data-strong] > li { border-color: var(--ink); background: var(--ink); color: var(--paper); text-align: center; }
+.figure .row[data-strong] span { color: inherit; }
+
+.frame { padding: var(--space-4); border: 1px solid var(--edge); border-radius: var(--radius-card); }
+.frameName { margin-bottom: var(--space-4); }
+.frameName span { display: block; color: var(--ink-soft); }
+
+/* A line down the middle with its words beside it, and a head at the end it leads to. */
+.wire { position: relative; display: flex; align-items: center; min-height: 48px; padding-left: calc(50% + var(--space-4)); color: var(--ink-soft); }
+.wire::before { content: ''; position: absolute; left: 50%; top: 6px; bottom: 6px; width: 1px; background: var(--edge); }
+.wire::after, .wire[data-both] span::before { content: ''; position: absolute; left: calc(50% - var(--head)); border: solid transparent; border-width: 0 calc(var(--head) + 0.5px); }
+.wire::after { bottom: 4px; border-top: 7px solid var(--edge); }
+.wire[data-both] span::before { top: 4px; border-bottom: 7px solid var(--edge); }
+
+.figure .flow, .figure .loop { display: grid; gap: var(--space-5); padding: 0; list-style: none; }
+.flow { grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); grid-template-rows: auto auto; row-gap: 0; }
+.flow > li { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.flow > li > p { margin-top: var(--space-3); padding-left: var(--space-3); border-left: 1px dashed var(--edge); color: var(--ink-soft); text-wrap: pretty; }
+.flow b { display: block; color: var(--ink); font-weight: 500; }
+.loop { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.loop > li { position: relative; }
+/* The arrow from one step to the next, in the gap between them. */
+:is(.flow > li:not(:last-child) > div, .loop > li:not(:last-child))::after { content: ''; position: absolute; left: calc(100% + 6px); top: 22px; border: solid transparent; border-width: calc(var(--head) + 0.5px) 0; border-left: 8px solid var(--edge); }
+/* The way back, from the last step to the first. */
+.back { position: relative; margin: 0 16.6%; padding: var(--space-3) var(--space-4) 0; color: var(--ink-soft); text-align: center; }
+.back::before { content: ''; position: absolute; inset: 6px 0 auto; height: 20px; border: solid var(--edge); border-width: 0 1px 1px; border-radius: 0 0 var(--radius-control) var(--radius-control); }
+.back::after { content: ''; position: absolute; left: calc(var(--head) * -1); top: 3px; border: solid transparent; border-width: 0 calc(var(--head) + 0.5px); border-bottom: 7px solid var(--edge); }
+.back span { display: block; padding-top: var(--space-5); }
+
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-8); }
+.figure .bars, .figure .legend { padding: 0; list-style: none; }
+.figure .bars > li { margin: 0; }
+.figure .bars > li + li { margin-top: var(--space-3); }
+.bars > li > span { color: var(--ink-soft); }
+.bars > li[data-main] > span { color: var(--ink); font-weight: 600; }
+.bars > li > div { display: flex; align-items: center; gap: var(--space-2); padding-right: 44px; } /* Room for the number, so a bar's share is of what is left. */
+.bars > li > div > i { flex: none; height: 14px; border-radius: 0 4px 4px 0; background: var(--edge); }
+.bars > li[data-main] > div > i { background: var(--ink); }
+.bars b { margin-right: -44px; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.stack { display: flex; flex: none; gap: 2px; height: 24px; }
+.stack i { flex: 1 1 0; min-width: 0; padding-left: var(--space-2); color: var(--black); font-style: normal; font-size: var(--text-caption); font-weight: 500; line-height: 24px; }
+.stack i:last-child { border-radius: 0 4px 4px 0; }
+.figure [data-stage='Hearing'] { background: #a0a0a0; }
+.figure [data-stage='Thinking'] { background: var(--ink); }
+.figure [data-stage='Speaking'] { background: #5c5c5c; color: var(--white); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-bottom: var(--space-4); color: var(--ink-soft); }
+.figure .legend li { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  /* Two to a row, and a last one without a partner takes the whole row. */
+  .figure .row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .frame { padding: var(--space-3); }
+  .flow, .loop { grid-template-columns: minmax(0, 1fr); }
+  .flow > li { display: block; }
+  .flow > li > p { margin: var(--space-2) 0 0 var(--space-3); }
+  .flow > li > p b { display: inline; }
+  :is(.flow > li:not(:last-child) > div, .loop > li:not(:last-child))::after { left: 50%; top: calc(100% + 6px); border-width: 0 calc(var(--head) + 0.5px); border-left-color: transparent; border-top: 8px solid var(--edge); }
+  .flow > li:not(:last-child) > div::after { left: var(--space-5); top: calc(100% + 6px); }
+  .back { margin-inline: var(--space-6); }
+  .panels { grid-template-columns: minmax(0, 1fr); }
+}

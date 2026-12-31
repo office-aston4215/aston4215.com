@@ -19,7 +19,7 @@ export type Publication = {
   featured?: boolean
 }
 
-export type Project = {
+type Project = {
   title: string
   /** The heading it stands under on /projects, and a filter there. Categories keep the order they first appear in. */
   category: string
@@ -137,7 +137,7 @@ export const publicationPlaceholders: Publication[] = [
 
 /** The home page shows only the first project. */
 export const projects: Project[] = [
-  { title: 'Clark', category: 'Open Source', summary: 'A personal assistant for advanced AI users. Clark works across all of your devices simultaneously until the task is done. Talk to it anytime.', image: '/projects/clark.svg', href: '/projects/clark', links: [{ label: 'GitHub', href: 'https://github.com/core-aston4215/clark' }] },
+  { title: 'Clark', category: 'Source Available', summary: 'A personal assistant for advanced AI users. Clark works across all of your devices simultaneously until the task is done. Talk to it anytime.', image: '/projects/clark.svg', href: '/projects/clark', links: [{ label: 'GitHub', href: 'https://github.com/office-aston4215/clark' }] },
 ]
 
 /** Made-up projects that hold the places in a second category on /projects. Each real project added above takes the place of one. */
@@ -153,9 +153,10 @@ export const samplePages = [
   ...(projects.length > projectPlaceholders.length ? [] : ['/projects']),
 ]
 
-/** Each file needs a public address: the Clark repository is private. A button without one is off. */
+/** Each file needs a public address, such as a release of the repository. A button without one is off. */
 export const clark = {
-  version: '0.9.0',
+  version: '1.0.0',
+  repo: 'https://github.com/office-aston4215/clark',
   downloads: { windows: undefined, android: undefined, wear: undefined } as Record<'windows' | 'android' | 'wear', string | undefined>,
 }
 
@@ -171,14 +172,14 @@ export const cv: { id: string; heading: string; dated?: boolean; entries: CvEntr
   ] },
   { id: 'research', heading: 'Research experience', entries: research },
   { id: 'awards', heading: 'Honors and awards', dated: true, entries: [
-    { title: "Freshman Oblige Project Dean’s Award", period: 'Mar 2026', detail: 'KAIST' },
-    { title: "Color Your 2025 Project Dean’s Award", period: 'Dec 2025', detail: 'KAIST' },
-    { title: "Dean’s List, School of Freshman", period: 'Fall 2025', detail: 'KAIST' },
+    { title: 'Freshman Oblige Project Dean’s Award', period: 'Mar 2026', detail: 'KAIST' },
+    { title: 'Color Your 2025 Project Dean’s Award', period: 'Dec 2025', detail: 'KAIST' },
+    { title: 'Dean’s List, School of Freshman', period: 'Fall 2025', detail: 'KAIST' },
     { title: 'Highest Honor for Academic Excellence', period: 'Jan 2025', detail: 'Gwangju Seongdeok High School' },
     { title: 'Meritorious Service Award', period: 'Jan 2025', detail: 'Gwangju Seongdeok High School' },
   ] },
   { id: 'teaching', heading: 'Teaching', entries: [
-    { title: 'JuniorKAIST Teaching Tutor', period: 'Mar 2026 to present', detail: 'Global Institute For Talented EDucation (GIFTED), KAIST', points: ["Lead C programming sessions and review students’ assignments."] },
+    { title: 'JuniorKAIST Teaching Tutor', period: 'Mar 2026 to present', detail: 'Global Institute For Talented EDucation (GIFTED), KAIST', points: ['Lead C programming sessions and review students’ assignments.'] },
     { title: 'Undergraduate Teaching Assistant', period: 'Feb 2026 to present', detail: 'Introduction to Programming (CS.10001), KAIST', points: ['Support Python instruction for first-year students through Q&A.'] },
   ] },
   { id: 'leadership', heading: 'Leadership and service', entries: [

@@ -1,0 +1,4 @@
+.tabs { display: flex; gap: var(--space-6); border-bottom: 1px solid var(--line); }
+.tabs a { display: flex; align-items: center; min-height: 48px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--ink-soft); font-weight: 500; transition: color var(--quick) var(--ease); }
+.tabs a[aria-current] { border-color: var(--ink); color: var(--ink); }
+@media (hover: hover) { .tabs a:hover { color: var(--ink); } }
