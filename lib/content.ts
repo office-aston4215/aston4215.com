@@ -157,7 +157,11 @@ export const samplePages = [
 export const clark = {
   version: '1.0.0',
   repo: 'https://github.com/office-aston4215/clark',
-  downloads: { windows: undefined, android: undefined, wear: undefined } as Record<'windows' | 'android' | 'wear', string | undefined>,
+  downloads: {
+    windows: 'https://github.com/office-aston4215/clark/releases/download/v1.0.0/Clark-Setup-1.0.0.exe',
+    android: 'https://github.com/office-aston4215/clark/releases/download/v1.0.0/Clark-Phone-1.0.0.apk',
+    wear: 'https://github.com/office-aston4215/clark/releases/download/v1.0.0/Clark-Watch-1.0.0.apk',
+  } as Record<'windows' | 'android' | 'wear', string | undefined>,
 }
 
 /** `dated` sections are short lists with the dates in their own column. */
